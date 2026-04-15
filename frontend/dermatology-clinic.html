@@ -161,12 +161,14 @@ body {
   width:600px; height:600px;
   background: radial-gradient(circle, rgba(45,127,193,0.08) 0%, transparent 70%);
   border-radius:50%;
+  pointer-events: none;
 }
 #hero::after {
   content:''; position:absolute; bottom:-100px; left:-100px;
   width:400px; height:400px;
   background: radial-gradient(circle, rgba(200,168,130,0.12) 0%, transparent 70%);
   border-radius:50%;
+  pointer-events: none;
 }
 .hero-badge {
   display:inline-flex; align-items:center; gap:8px;
@@ -193,7 +195,7 @@ body {
   max-width:480px; margin-bottom:36px;
   font-weight:300;
 }
-.hero-btns { display:flex; gap:16px; flex-wrap:wrap; margin-bottom:48px; }
+.hero-btns { display:flex; gap:16px; flex-wrap:wrap; margin-bottom:48px; position:relative; z-index:10; }
 .btn-primary {
   display:inline-flex; align-items:center; gap:8px;
   background: linear-gradient(135deg, var(--primary), var(--primary-light));
@@ -1010,11 +1012,11 @@ footer {
     <span class="nav-logo-text">Derma<span>Lux</span></span>
   </a>
   <ul class="nav-links">
-    <li><a href="#services">Services</a></li>
+    <!-- <li><a href="#services">Services</a></li>
     <li><a href="#results">Results</a></li>
     <li><a href="#doctor">Our Doctor</a></li>
     <li><a href="#testimonials">Reviews</a></li>
-    <li><a href="#" onclick="openAdmin()">Admin</a></li>
+    <li><a href="#" onclick="openAdmin()">Admin</a></li> -->
     <li><a href="#" class="nav-cta" onclick="openBooking()">Book Now</a></li>
   </ul>
 </nav>
@@ -1029,9 +1031,9 @@ footer {
       <button class="btn-primary" onclick="openBooking()">
         ✦ Book Consultation
       </button>
-      <a class="btn-secondary" href="#services">
+      <!-- <a class="btn-secondary" href="#services">
         View Treatments →
-      </a>
+      </a> -->
     </div>
     <div class="hero-trust">
       <div class="trust-badge">
@@ -1415,7 +1417,7 @@ footer {
         <li><a href="#">Testimonials</a></li>
         <li><a href="#">Blog</a></li>
         <li><a href="#">Privacy Policy</a></li>
-        <li><a href="#" onclick="openAdmin()">Admin Login</a></li>
+        <!-- <li><a href="#" onclick="openAdmin()">Admin Login</a></li> -->
       </ul>
     </div>
     <div>
@@ -2488,6 +2490,13 @@ function showToast(msg) {
   clearTimeout(t._timer);
   t._timer = setTimeout(() => t.classList.remove('show'), 3000);
 }
+
+// ===== AUTO OPEN ADMIN ROUTE =====
+window.addEventListener('DOMContentLoaded', () => {
+  if (window.location.pathname === '/admin') {
+    openAdmin();
+  }
+});
 </script>
 </body>
 </html>

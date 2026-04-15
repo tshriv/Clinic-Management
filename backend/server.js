@@ -18,7 +18,7 @@ const appointmentRoutes = require('./routes/appointments');
 app.use('/api/appointments', appointmentRoutes);
 
 // ─── Fallback: serve the main HTML ──────────
-app.get('/', (req, res) => {
+app.get(['/', '/admin'], (req, res) => {
   res.sendFile(path.join(__dirname, '..', 'frontend', 'dermatology-clinic.html'));
 });
 
